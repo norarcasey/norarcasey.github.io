@@ -97,8 +97,10 @@ from the ticket's worktree, before `complete_run`.
    `gh run watch <id> --exit-status`. Only a run whose **Deploy to Vercel** step succeeded
    on that commit counts. A push is not a deploy.
 5. **Fast-forward the main checkout.** Leave the worktree (`ExitWorktree`, `keep`) and run
-   `git pull --ff-only` in the main checkout, changing nothing else there. A pull that will
-   not fast-forward means the main checkout has work of its own: stop and tell Nora.
+   `git fetch`, then `git merge --ff-only origin/main` in the main checkout, changing nothing
+   else there. Not `git pull --ff-only`: Nora's git config makes a pull rebase, which refuses
+   any uncommitted edit. The merge keeps those edits, and refuses only when an incoming commit
+   touches the same file or the checkout has commits of its own: then stop and tell Nora.
    There are no project hooks here, so nothing breaks without it, but the folder Nora opens
    goes stale: on 25 Oct 2026 this one was 5 behind (`LIN/LIN-81`).
 
