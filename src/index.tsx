@@ -1,6 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  ScrollRestoration,
+} from "react-router-dom";
 import { Root } from "./Root";
 import Home from "./pages/HomePage";
 import { ErrorPage } from "./pages/ErrorPage";
@@ -16,7 +20,18 @@ import "./index.css";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Root />,
+    // A client-side navigation keeps the old page's scroll offset unless
+    // something resets it, so a link followed from halfway down opened the
+    // next page halfway down. ScrollRestoration starts a new page at the top,
+    // or at its anchor, and puts Back where the reader was. It sits beside
+    // the shell because it only works under a data router, and the shell's
+    // tests render it in a MemoryRouter.
+    element: (
+      <>
+        <Root />
+        <ScrollRestoration />
+      </>
+    ),
     errorElement: <ErrorPage />,
     children: [
       // The home page is the index route rather than a nested <Routes> beside

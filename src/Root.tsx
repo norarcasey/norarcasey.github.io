@@ -87,13 +87,15 @@ export function Root(): React.ReactElement {
       isFirstRender.current = false;
       return;
     }
-    mainRef.current?.focus();
+    // Focus alone would scroll main into view and undo the position the
+    // router's ScrollRestoration has just set.
+    mainRef.current?.focus({ preventScroll: true });
     // Child route effects set document.title before this parent effect runs.
     setRouteAnnouncement(`${document.title} loaded`);
   }, [location.pathname]);
 
-  // The router does not scroll to a hash, so a link to a section (the
-  // header's Work) moved nothing, and from the home page did nothing at all.
+  // A link to a section (the header's Work) has to move focus there as well
+  // as scroll, which ScrollRestoration in index.tsx does not do.
   // This runs after the effect above, so the section wins focus over main.
   // Keyed on the location rather than the hash, so a second click on Work
   // after scrolling away still lands.
