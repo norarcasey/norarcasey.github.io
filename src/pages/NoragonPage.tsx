@@ -34,7 +34,7 @@ export function NoragonPage(): React.ReactElement {
 
       {/* The game lives on its own site rather than as an npm component, so the
           visual column carries a screenshot and the link out to it. */}
-      <ShowcaseGame width={480}>
+      <ShowcaseGame width={480} lightGround={false}>
         <div className="flex w-full max-w-[560px] flex-col items-center gap-4">
           <img
             src={noragonScreen}

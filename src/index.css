@@ -720,23 +720,22 @@
     }
   }
 
-  /* The games are published components that assume a light host: Mine
-     Sweeper's scoreboard inherits the page's text colour onto its own grey,
-     and Pianora hardcodes dark ink onto whatever ground it is given.
+  /* A light island, for a game that assumes a light host. Pianora is the one
+     that does: it hardcodes dark ink onto whatever ground it is given, which
+     on the dark palette measures 1.05:1.
 
-     Only the embedded ones. The slot is also the case study's media band,
-     and an island around that put a white box behind the caption on a dark
-     page, which is what `thirdParty={false}` turns off. On the
-     dark palette both fail contrast at 1.6:1 and 1.05:1, measured by the
-     dark axe project. So in dark the game column is a light island. Not a
-     colour: the light tokens, redeclared for the subtree, so that anything
-     inside which reads a token (the difficulty radios' `.copy` label, a
-     button's `--text-on-accent`) gets the light value too, and color-scheme
-     light so native controls match. In light it is invisible. The lasting
-     fix is in each package, which should set its own text colour and ground
+     Only for a game that needs it. The slot is wider than most boards, so
+     behind a game that paints its own ground the island shows as a white
+     ring or a pair of white bars (CASEY-36), and behind a case study's media
+     band as a white box around the caption. Those pass `lightGround={false}`.
+
+     Not a colour: the light tokens, redeclared for the subtree, so that
+     anything inside which reads a token gets the light value too, and
+     color-scheme light so native controls match. In light it is invisible.
+     The lasting fix is in the package, which should set its own ground
      rather than borrow the host's. */
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .showcase-game--embedded {
+    :root:not([data-theme="light"]) .showcase-game--light-ground {
       --surface: #ffffff;
       --surface-raised: #ffffff;
       --surface-sunken: #f4f7fa;
@@ -760,7 +759,7 @@
     }
   }
 
-  :root[data-theme="dark"] .showcase-game--embedded {
+  :root[data-theme="dark"] .showcase-game--light-ground {
     --surface: #ffffff;
     --surface-raised: #ffffff;
     --surface-sunken: #f4f7fa;

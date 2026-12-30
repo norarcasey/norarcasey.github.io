@@ -133,7 +133,7 @@ export function NorativesPage(): React.ReactElement {
         </p>
       </ShowcaseHeader>
 
-      <ShowcaseGame width="100%" thirdParty={false}>
+      <ShowcaseGame width="100%" lightGround={false}>
         {/* A screenshot until there is a recording, and shown as one: no play
             button over something that cannot be played. */}
         <CaseStudyMedia

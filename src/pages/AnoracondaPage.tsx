@@ -45,7 +45,7 @@ export function AnoracondaPage(): React.ReactElement {
         </p>
       </ShowcaseSummary>
 
-      <ShowcaseGame>
+      <ShowcaseGame lightGround={false}>
         <Anoraconda title={null} />
       </ShowcaseGame>
 

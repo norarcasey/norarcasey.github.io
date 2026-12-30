@@ -95,7 +95,7 @@ export function DinoraPage(): React.ReactElement {
         </p>
       </ShowcaseHeader>
 
-      <ShowcaseGame width="100%" thirdParty={false}>
+      <ShowcaseGame width="100%" lightGround={false}>
         <CaseStudyMedia
           image={dinoraDashboard}
           alt="The Dinora overview with invented figures. Banks last read five and six hours ago. Net worth of $1,154,160.75 across nine accounts and four assets, with a line under it saying the euro account was converted at the ECB's rate for the day before. Four totals: cash, investments, property and debt owed. Below, a year of net worth by day as a line rising from about $920,000, past a million in February, and running on into a dashed projection with a shaded likely range."

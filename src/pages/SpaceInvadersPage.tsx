@@ -43,7 +43,7 @@ export function SpaceInvadersPage(): React.ReactElement {
         </p>
       </ShowcaseSummary>
 
-      <ShowcaseGame hideOnMobile>
+      <ShowcaseGame hideOnMobile lightGround={false}>
         <StarSiege
           cellSize={28}
           style={{

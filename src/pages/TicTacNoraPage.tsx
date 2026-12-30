@@ -45,7 +45,7 @@ export function TicTacNoraPage(): React.ReactElement {
         </p>
       </ShowcaseSummary>
 
-      <ShowcaseGame>
+      <ShowcaseGame lightGround={false}>
         <TicTacNora difficulty="smart" />
       </ShowcaseGame>
 

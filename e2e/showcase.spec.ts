@@ -130,4 +130,28 @@ test.describe("project showcase layout", () => {
     expect(await layout()).toEqual(reference);
     expect(reference.wrapPadding).not.toBe("0px");
   });
+
+  for (const path of [
+    "/mine-sweeper",
+    "/tic-tac-nora",
+    "/space-invaders",
+    "/arkanora",
+    "/anoraconda",
+    "/legends-of-noragon",
+  ]) {
+    test(`${path} has no white panel behind the game in dark`, async ({
+      page,
+    }) => {
+      // The light island is for a game that paints no ground of its own.
+      // Behind one that does, it shows as a white ring (CASEY-36).
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.setViewportSize(DESKTOP);
+      await page.goto(path);
+
+      await expect(page.locator(".showcase-game")).toHaveCSS(
+        "background-color",
+        "rgba(0, 0, 0, 0)"
+      );
+    });
+  }
 });

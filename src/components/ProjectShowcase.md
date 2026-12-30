@@ -53,7 +53,7 @@ and `lg` is 1024px.
 | ----------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `ShowcaseHeader`  | `title`, `size`, `eyebrow`, `problem`, `aside` | The project name. Renders the page's `h1`, so don't add your own.                               |
 | `ShowcaseSummary` | `children`                                     | The narrow left column: what the project is and how to use it.                                  |
-| `ShowcaseGame`    | `width`, `hideOnMobile`                        | The visual column: an embedded component, a screenshot and a link, or a `CaseStudyMedia` still. |
+| `ShowcaseGame`    | `width`, `hideOnMobile`, `lightGround`         | The visual column: an embedded component, a screenshot and a link, or a `CaseStudyMedia` still. |
 | `ShowcaseDetails` | `title`, `lead`, `children`, `wide`            | The full-width band under both columns, for the engineering write-up.                           |
 
 `ShowcaseSummary` stacks its children with a gap, so give it a list of blocks
@@ -82,6 +82,10 @@ a level fails the axe suite. `StackFacts` renders its own `h2`; pass
   as the `--game-width` custom property.
 - `hideOnMobile` drops the column below `md` for components that need the room,
   like Star Siege.
+- `lightGround`: on by default, which puts a white panel behind the slot in dark
+  mode for a game that assumes a light page (Pianora). Pass `lightGround={false}`
+  for a game that paints its own ground and for our own markup, or the panel
+  shows as a white ring around it.
 
 Every slot names itself with a class, `showcase-header`, `showcase-summary`,
 `showcase-game`, `showcase-details`, `showcase-facts`, `showcase-pushback`,

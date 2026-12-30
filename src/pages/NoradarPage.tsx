@@ -116,7 +116,7 @@ export function NoradarPage(): React.ReactElement {
         </p>
       </ShowcaseHeader>
 
-      <ShowcaseGame width="100%" thirdParty={false}>
+      <ShowcaseGame width="100%" lightGround={false}>
         <CaseStudyMedia
           image={noradarRadar}
           alt="The Noradar dashboard in its dark theme, on the Radar tab. Six project cards in two rows: Noradar, reading No deploy step; noracasey.com, building and one commit behind live; Bechara Club, reading No CI here, with a note in amber that it has no runway so its 5 hours 38 minutes of agent time count towards nothing; skills, No CI here; and CruciNora and Dinora, both Live. Each card lists sessions, agent time and runway items."

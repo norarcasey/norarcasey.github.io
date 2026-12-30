@@ -98,7 +98,7 @@ export function CruciNoraPage(): React.ReactElement {
         </p>
       </ShowcaseHeader>
 
-      <ShowcaseGame width="100%" thirdParty={false}>
+      <ShowcaseGame width="100%" lightGround={false}>
         <CaseStudyMedia
           image={crucinoraSolve}
           alt="A published CruciNora puzzle, Will O' the Wisp, from Monday, August 31, 2026. The Across clues run down the left with the first, Merit badge awarder for short, highlighted. Beside them a 15 by 15 grid, empty and ready to solve, and under it a bar showing the current clue, 1A."

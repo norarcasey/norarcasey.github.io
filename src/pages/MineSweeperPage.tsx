@@ -22,6 +22,11 @@ export function MineSweeperPage(): React.ReactElement {
 
   const [difficulty, setDifficulty] = useState(Difficulty.Beginner);
 
+  // The board paints its own grey but takes its ink from the page, so the ink
+  // is pinned to the dark end of the ramp, which does not change with the
+  // scheme. The difficulty radios sit on the page and follow it.
+  const boardInk = "text-[var(--ink-950)]";
+
   const board = (
     <div className="flex flex-col items-center gap-4">
       <div className="copy hidden gap-4 md:flex">
@@ -57,7 +62,7 @@ export function MineSweeperPage(): React.ReactElement {
       </div>
 
       {/* Desktop: the selected difficulty (keyed renders force a fresh board) */}
-      <div className="hidden md:block">
+      <div className={`hidden md:block ${boardInk}`}>
         {difficulty === Difficulty.Beginner && (
           <MineSweeper difficulty={difficulty} />
         )}
@@ -70,7 +75,7 @@ export function MineSweeperPage(): React.ReactElement {
       </div>
 
       {/* Phone: Beginner only, since the larger boards do not fit. */}
-      <div className="md:hidden">
+      <div className={`md:hidden ${boardInk}`}>
         <MineSweeper difficulty={Difficulty.Beginner} />
       </div>
     </div>
@@ -125,7 +130,9 @@ export function MineSweeperPage(): React.ReactElement {
       </ShowcaseSummary>
 
       {/* The board grows with difficulty, so the column is sized by content. */}
-      <ShowcaseGame width="fit-content">{board}</ShowcaseGame>
+      <ShowcaseGame width="fit-content" lightGround={false}>
+        {board}
+      </ShowcaseGame>
 
       <ShowcaseDetails>
         <StackFacts

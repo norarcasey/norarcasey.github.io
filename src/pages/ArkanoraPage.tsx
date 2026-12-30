@@ -44,7 +44,7 @@ export function ArkanoraPage(): React.ReactElement {
         </p>
       </ShowcaseSummary>
 
-      <ShowcaseGame>
+      <ShowcaseGame lightGround={false}>
         <Arkanora title={null} />
       </ShowcaseGame>
 
