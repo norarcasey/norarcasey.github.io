@@ -659,6 +659,25 @@
   }
 }
 
+/* The narrowest phones, down to 320px, where the bar above is about 37px too
+   wide (CASEY-22). The menu button's own padding stands in for half of the
+   bar's, so its icon still ends on the 20px page margin. */
+@media (max-width: 374px) {
+  .header-bar {
+    gap: 8px;
+    padding-right: 10px;
+  }
+
+  .header-bar .wordmark {
+    font-size: 17px;
+  }
+
+  .header-actions .btn {
+    padding: 0 10px;
+    margin-right: 0;
+  }
+}
+
 /* ── Project pages ──────────────────────────────────────────────────────────
    Two layouts on the same slots. Each slot names its own grid area inline, so
    the container decides where an area goes and the page decides nothing about

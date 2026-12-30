@@ -74,8 +74,11 @@ export function MineSweeperPage(): React.ReactElement {
         )}
       </div>
 
-      {/* Phone: Beginner only, since the larger boards do not fit. */}
-      <div className={`md:hidden ${boardInk}`}>
+      {/* Phone: Beginner only, since the larger boards do not fit. The board
+          is 290px, but the package's 20px side margins make it 330 and the
+          page scrolled sideways at 320 (CASEY-22). Important, because the
+          package's stylesheet is in no layer and beats a plain utility. */}
+      <div className={`md:hidden [&>.game]:mx-0! ${boardInk}`}>
         <MineSweeper difficulty={Difficulty.Beginner} />
       </div>
     </div>
