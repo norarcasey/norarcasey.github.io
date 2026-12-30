@@ -5,7 +5,8 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default tseslint.config(
-  { ignores: ["docs", "node_modules"] },
+  // ESLint reads no .gitignore, so the agents' nested worktrees are named here too.
+  { ignores: ["docs", "node_modules", ".claude/worktrees"] },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

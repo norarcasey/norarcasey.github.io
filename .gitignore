@@ -19,6 +19,10 @@
 # blog JSON, fetched from Supabase at build time (scripts/blogContent.ts)
 /public/blog
 
+# Agents' worktrees, nested in the checkout. Prettier reads this file, and Tailwind
+# does when it looks for class names. ESLint does not: eslint.config.js repeats it.
+.claude/worktrees/
+
 # misc
 .DS_Store
 .env.development.local
